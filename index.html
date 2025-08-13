@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎂</title>
+<style>
+    body {
+        margin: 0;
+        background: #ffffff;
+        font-family: 'Segoe UI', sans-serif;
+        text-align: center;
+        overflow: hidden;
+        transition: background 1.5s ease;
+    }
+
+    /* Container Iron Man */
+    .ironman-container {
+        position: relative;
+        display: inline-block;
+        margin-top: 70px;
+        transition: transform 2s ease, opacity 2s ease;
+        max-width: 90%;
+    }
+
+    .ironman {
+        width: 320px;
+        max-width: 100%;
+        height: auto;
+        display: block;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Api lilin responsif */
+    .flame {
+        position: absolute;
+        top: 66%;
+        left: 31%;
+        transform: translate(-50%, -50%);
+        width: 6%;
+        aspect-ratio: 2/3;
+        background: radial-gradient(ellipse at center, #ffecb3 0%, #ff9800 60%, transparent 100%);
+        border-radius: 50%;
+        animation: flicker 0.2s infinite;
+        cursor: pointer;
+        transition: opacity 1s ease;
+        z-index: 3;
+    }
+
+    @keyframes flicker {
+        0%, 100% { transform: translate(-50%, -50%) scale(1); }
+        50% { transform: translate(-50%, -50%) scale(1.1); }
+    }
+
+    /* Efek roket */
+    .rocket-thrust {
+        position: absolute;
+        bottom: -40px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px;
+        height: 80px;
+        background: radial-gradient(circle at 50% 0%, #ffeb3b 0%, #ff9800 60%, rgba(255,255,255,0) 100%);
+        border-radius: 50%;
+        opacity: 0;
+        animation: flame-move 0.15s infinite alternate;
+        z-index: 1;
+    }
+
+    /* Asap roket */
+    .rocket-smoke {
+        position: absolute;
+        bottom: -80px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 20px;
+        height: 20px;
+        background: radial-gradient(circle, rgba(200,200,200,0.8) 0%, transparent 80%);
+        border-radius: 50%;
+        opacity: 0;
+        animation: smoke-rise 1s infinite;
+        z-index: 0;
+    }
+
+    @keyframes flame-move {
+        0% { transform: translateX(-50%) scaleY(1); }
+        100% { transform: translateX(-50%) scaleY(1.3); }
+    }
+
+    @keyframes smoke-rise {
+        0% { transform: translateX(-50%) translateY(0) scale(1); opacity: 0.8; }
+        100% { transform: translateX(-50%) translateY(-50px) scale(1.5); opacity: 0; }
+    }
+
+    /* Efek terbang */
+    .fly-away {
+        transform: translateY(-100vh) scale(0.8);
+        opacity: 0;
+    }
+    .fly-away .rocket-thrust,
+    .fly-away .rocket-smoke {
+        opacity: 1;
+    }
+
+    /* Pesan */
+    .message {
+        margin: 10px auto;
+        font-size: 20px;
+        font-weight: bold;
+        opacity: 0;
+        transition: opacity 1.5s ease, transform 1s ease;
+        line-height: 1.5;
+        width: 90%;
+        max-width: 600px;
+        height: 300px; /* tinggi kotak ucapan */
+        overflow-y: auto; /* scroll vertical */
+        padding: 15px;
+        background: rgba(255, 240, 245, 0.8);
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        transform: translateY(20px);
+    }
+    .show-message {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .message::-webkit-scrollbar {
+        width: 8px;
+    }
+    .message::-webkit-scrollbar-thumb {
+        background-color: #ff99cc;
+        border-radius: 4px;
+    }
+    .message::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    /* Spiderman container */
+    .spiderman-container {
+        position: fixed;
+        top: -400px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+        opacity: 0;
+        transition: top 2s ease, opacity 1s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Gambar Spiderman */
+    .spiderman {
+        width: 250px;
+        height: auto;
+        animation: sway 2s ease-in-out infinite alternate;
+    }
+
+    /* Animasi goyang kanan-kiri */
+    @keyframes sway {
+        from { transform: rotate(-5deg); }
+        to { transform: rotate(5deg); }
+    }
+
+    /* Saat muncul */
+    .spiderman-show {
+        top: 0;
+        opacity: 1;
+    }
+</style>
+</head>
+<body>
+
+<div class="ironman-container" id="ironmanContainer">
+    <img src="1755066637570.png" alt="Iron Man" class="ironman">
+    <div class="rocket-thrust"></div>
+    <div class="rocket-smoke"></div>
+    <div class="flame" id="flame" onclick="blowCandle()"></div>
+</div>
+
+<div class="message" id="message">
+  <div class="message-content">
+    HALLO KEKE<br><br>
+
+    Hari ini tepat dimana 20 tahun lalu kamu lahir, dimana kamu mulai perjalanan kamu di dunia yang tak seindah dugaannya.. banyak "hujan" yang perlu membasahi kamu selama perjalanan 20 tahun ini dari sekadar "gerimis" sampe "hujan badai", walau begitu.. kamu masih tetep gigih hingga detik ini. KEREEN BGT KEKE.. PROUD OF U MY BESTFRIEND!!<br><br>
+
+    Barakallahu fi umrik keke, selamat ulang tahun ke 20. Kaya ga kerasa udah masuk phase 20 aja padahal mcu baru masuk ke 6 padahal ahahahaha. Kaya story line di mcu, pasti bakal banyak kejadian yang gabisa kita duga bakal terjadi mau itu baik atau buruk tapi semoga di awal perjalanan ini akan banyak di isi dengan hal hal yang baik.. aamiin.<br><br>
+
+    Kalau suatu saat "hujan" mengguyur kamu dan kamu lagi butuh tempat buat "neduh" tidak perlu merasa tidak ada tempat.. selalu ada orang terdekat kamu yang mau "neduhin" kamu kok (including me hihi). Memang ada kalanya kita perlu menikmati "hujan" tapi bagaimanapun kadang kita tetap perlu "neduh". Bujeddd.. Sok puitis bat gweh ahahahah<br><br>
+
+    Dan terakhir, dari hari-hari kecilmu yang penuh tawa, sampai hari ini yang menandai babak baru, ingatlah kalau kamu butuh sesuatu, entah itu sekadar teman untuk buat ngelakuin hal hal random, atau mau cerita melewati liku-liku hidup, tenang.. waktu mungkin terus bergerak, tapi Loki… eh aku, akan selalu di timeline yg sama ama kamu.. di earth 616 kita ini.<br><br>
+
+    see u ma pren <br>
+    - damar
+  </div>
+</div>
+
+<!-- Spiderman Chibi -->
+<div class="spiderman-container" id="spidermanContainer">
+    <div class="spiderman-web"></div>
+    <img src="1755116286752.png" alt="Spiderman Chibi" class="spiderman">
+</div>
+
+<audio id="birthdaySong" src="hbdsong.mp3"></audio>
+
+<script>
+function blowCandle() {
+    const flame = document.getElementById('flame');
+    const ironmanContainer = document.getElementById('ironmanContainer');
+    const message = document.getElementById('message');
+
+    // Hilangkan api lilin
+    flame.style.opacity = '0';
+
+    // Terbangkan Iron Man
+    setTimeout(() => {
+        ironmanContainer.classList.add('fly-away');
+    }, 300);
+
+    // Munculkan ucapan
+    setTimeout(() => {
+        document.body.style.background = '#fff3f5';
+        message.classList.add('show-message');
+        playSong();
+        launchConfetti();
+
+        // Munculkan Spiderman setelah 0.5 detik dari ucapan
+        setTimeout(() => {
+            const spiderman = document.getElementById('spidermanContainer');
+            spiderman.classList.add('spiderman-show');
+        }, 500);
+
+    }, 2000);
+}
+
+function playSong() {
+    const song = document.getElementById('birthdaySong');
+    song.play().catch(() => {
+        const btn = document.createElement('button');
+        btn.textContent = "Putar Musik 🎵";
+        btn.style.position = "fixed";
+        btn.style.bottom = "24px";
+        btn.style.left = "50%";
+        btn.style.transform = "translateX(-50%)";
+        btn.onclick = () => { song.play(); btn.remove(); };
+        document.body.appendChild(btn);
+    });
+}
+
+function launchConfetti() {
+    const duration = 3 * 1000;
+    const animationEnd = Date.now() + duration;
+    const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+    function randomInRange(min, max) {
+        return Math.random() * (max - min) + min;
+    }
+
+    const interval = setInterval(function() {
+        const timeLeft = animationEnd - Date.now();
+        if (timeLeft <= 0) return clearInterval(interval);
+
+        const particleCount = 50 * (timeLeft / duration);
+        confetti(Object.assign({}, defaults, { 
+            particleCount, 
+            origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } 
+        }));
+        confetti(Object.assign({}, defaults, { 
+            particleCount, 
+            origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } 
+        }));
+    }, 250);
+}
+
+// Tambah library confetti
+(function() {
+    var script = document.createElement('script');
+    script.src = "https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js";
+    document.head.appendChild(script);
+})();
+</script>
+
+</body>
+</html>
